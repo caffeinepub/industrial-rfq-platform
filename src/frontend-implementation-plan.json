@@ -1,0 +1,187 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Industrial RFQ Platform - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-5",
+      "summary": "Build RFQ dashboard with list view, status badges, and filtering controls",
+      "acceptanceCriteria": [
+        "Dashboard displays all RFQs in an organized layout",
+        "Status is visually indicated with color-coded badges",
+        "Users can filter RFQs by status (draft, published, closed)",
+        "Key RFQ metadata is visible at a glance"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useRfqs.ts",
+          "operation": "create",
+          "description": "Create hook to fetch and manage RFQ list data using listRfqsByStatus backend function, with filter state management and React Query for caching"
+        },
+        {
+          "path": "frontend/src/components/RfqDashboard.tsx",
+          "operation": "create",
+          "description": "Create dashboard component displaying RFQ list in table/card layout with status badges (draft/published/closed), filter controls, and key metadata (title, category, deadline). Use shadcn/ui Table or Card components for consistent styling"
+        },
+        {
+          "path": "frontend/src/components/RfqStatusBadge.tsx",
+          "operation": "create",
+          "description": "Create reusable status badge component with color coding: draft (gray), published (blue), closed (red). Use shadcn/ui Badge component"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for RFQ dashboard at /rfqs and wire RfqDashboard component into router. Ensure route is protected by authentication check using authorization component"
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create RFQ creation form with validation and draft/publish actions",
+      "acceptanceCriteria": [
+        "Form includes all required RFQ fields with appropriate input types",
+        "Form validation ensures required fields are completed",
+        "Users can save RFQs as draft or publish immediately",
+        "Success feedback is provided after RFQ creation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCreateRfq.ts",
+          "operation": "create",
+          "description": "Create mutation hook for RFQ creation calling createRfq backend function, with status parameter for draft/publish action. Include success/error handling and query invalidation"
+        },
+        {
+          "path": "frontend/src/components/RfqForm.tsx",
+          "operation": "create",
+          "description": "Create RFQ creation form with fields: title (text), description (textarea), category (select/input), specifications (textarea), quantity (number), preferred delivery date (date picker), quote deadline (date picker). Implement form validation (required fields, date constraints). Include draft and publish action buttons. Use shadcn/ui Form, Input, Textarea, Button, and DatePicker components. Show success toast after creation"
+        },
+        {
+          "path": "frontend/src/pages/CreateRfqPage.tsx",
+          "operation": "create",
+          "description": "Create page component wrapping RfqForm with proper layout, heading, and authentication guard. Use authorization component to ensure only authenticated users can access"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for RFQ creation at /rfqs/create and wire CreateRfqPage component into router. Ensure route is protected by authentication check"
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build RFQ detail view with full information, quotations list, and comparison capabilities",
+      "acceptanceCriteria": [
+        "Complete RFQ details are displayed in a structured layout",
+        "All received quotations are listed with vendor and pricing information",
+        "Users can compare quotations side-by-side or in a table view",
+        "Deadline and status information is prominently displayed"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useRfqDetail.ts",
+          "operation": "create",
+          "description": "Create hook to fetch single RFQ details using getRfq backend function with RFQ ID parameter"
+        },
+        {
+          "path": "frontend/src/hooks/useQuotationsForRfq.ts",
+          "operation": "create",
+          "description": "Create hook to fetch quotations for specific RFQ using getQuotationsForRfq backend function with RFQ ID parameter"
+        },
+        {
+          "path": "frontend/src/hooks/useVendorProfiles.ts",
+          "operation": "create",
+          "description": "Create hook to fetch vendor profile information using getUserProfile backend function for displaying vendor names in quotation lists"
+        },
+        {
+          "path": "frontend/src/components/RfqDetailView.tsx",
+          "operation": "create",
+          "description": "Create detailed RFQ view component displaying all RFQ fields in structured layout with prominent status and deadline display. Use shadcn/ui Card and typography components for information hierarchy"
+        },
+        {
+          "path": "frontend/src/components/QuotationsList.tsx",
+          "operation": "create",
+          "description": "Create quotations list component showing all quotes for an RFQ with vendor names (fetched via useVendorProfiles), pricing (unit/total), delivery timeline, and submission timestamp. Use shadcn/ui Table component"
+        },
+        {
+          "path": "frontend/src/components/QuotationsComparison.tsx",
+          "operation": "create",
+          "description": "Create quotations comparison component displaying quotes side-by-side or in comparison table format with sortable columns (price, delivery timeline, validity). Use shadcn/ui Table with sorting capabilities"
+        },
+        {
+          "path": "frontend/src/pages/RfqDetailPage.tsx",
+          "operation": "create",
+          "description": "Create page component combining RfqDetailView, QuotationsList, and QuotationsComparison components. Extract RFQ ID from route params and pass to hooks. Include authentication guard"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for RFQ detail view at /rfqs/:id and wire RfqDetailPage component into router with route parameter extraction. Ensure route is protected by authentication check"
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create quotation submission form for vendors with validation",
+      "acceptanceCriteria": [
+        "Form includes all quotation fields with appropriate input types",
+        "Pricing fields validate numeric input",
+        "Form displays parent RFQ details for context",
+        "Submission confirmation is provided after successful quote submission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useSubmitQuotation.ts",
+          "operation": "create",
+          "description": "Create mutation hook for quotation submission calling submitQuotation backend function with all required fields. Include success/error handling and query invalidation for quotations list"
+        },
+        {
+          "path": "frontend/src/components/QuotationForm.tsx",
+          "operation": "create",
+          "description": "Create quotation submission form with fields: unit price (number, validated), total price (number, validated), delivery timeline days (number), delivery timeline description (textarea), terms and conditions (textarea), validity period (date). Include RFQ context display section showing parent RFQ title, description, and requirements. Use shadcn/ui Form, Input, Textarea components. Show success toast after submission"
+        },
+        {
+          "path": "frontend/src/pages/SubmitQuotationPage.tsx",
+          "operation": "create",
+          "description": "Create page component wrapping QuotationForm with RFQ context section. Extract RFQ ID from route params, fetch RFQ details for context display, and pass RFQ ID to form. Include authentication guard using authorization component"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for quotation submission at /rfqs/:id/quote and wire SubmitQuotationPage component into router. Ensure route is protected by authentication check"
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Design professional enterprise-grade visual theme with industrial aesthetic",
+      "acceptanceCriteria": [
+        "Visual design conveys professionalism suitable for B2B industrial context",
+        "Color palette uses neutral industrial tones consistently throughout the application",
+        "Typography hierarchy clearly distinguishes headings, body text, and data labels",
+        "Layout emphasizes clarity and efficiency for procurement workflows"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Update Tailwind configuration with industrial color palette: slate grays (50-900), deep navy (#1e3a5f, #2c5282), subtle accent colors (#4a90e2, #5cb85c for success, #d9534f for alerts). Configure professional font stack with clear hierarchy"
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add global styles for industrial theme: set base typography using professional sans-serif fonts (Inter, system-ui), define heading hierarchy (h1-h6) with appropriate weights and sizes, establish neutral background colors (light slate grays), and set professional spacing patterns for workflow clarity"
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component with professional header (logo area, navigation, user profile with authorization component integration), sidebar navigation for main sections (Dashboard, Create RFQ, My Quotations), and content area with consistent padding and max-width constraints. Use neutral industrial color scheme throughout"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all authenticated routes with Layout component to ensure consistent industrial theme and navigation structure across the application"
+        }
+      ]
+    }
+  ]
+}

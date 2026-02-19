@@ -1,0 +1,192 @@
+{
+  "kind": "build_request",
+  "title": "Create RFQ-focused procurement platform for industrial clients",
+  "projectName": "Industrial RFQ Platform",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model for Request for Quotations (RFQs) including fields: RFQ ID, title, description, category, specifications/requirements, quantity, preferred delivery date, deadline for quote submission, status (draft, published, closed), and creation timestamp",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a procurement platform for big industrie but not like e commerce only rfqs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "RFQ data structure supports all core procurement fields",
+        "RFQs can be stored and retrieved with unique identifiers",
+        "Status field supports workflow states (draft, published, closed)"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend functions to create new RFQs, list all RFQs with filtering by status, retrieve individual RFQ details by ID, and update RFQ status",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a procurement platform for big industrie but not like e commerce only rfqs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Authenticated users can create new RFQs",
+        "RFQs can be filtered by status (draft, published, closed)",
+        "Individual RFQ details are retrievable by ID",
+        "RFQ status can be updated through dedicated function"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a backend data model for vendor quotations including fields: quote ID, associated RFQ ID, vendor identifier, unit price, total price, delivery timeline, terms and conditions, validity period, and submission timestamp",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a procurement platform for big industrie but not like e commerce only rfqs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Quotation data structure links to parent RFQ",
+        "Supports pricing breakdown (unit and total)",
+        "Includes vendor-specific terms and validity period"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement backend functions to submit quotations for specific RFQs, retrieve all quotations for a given RFQ, and list quotations by vendor",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a procurement platform for big industrie but not like e commerce only rfqs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Vendors can submit quotations linked to published RFQs",
+        "All quotations for an RFQ are retrievable",
+        "Vendor-specific quotation history is accessible"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a frontend dashboard displaying a list of all RFQs with key information (title, category, status, deadline) in a table or card layout with status badges and filtering controls by status",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a procurement platform for big industrie but not like e commerce only rfqs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard displays all RFQs in an organized layout",
+        "Status is visually indicated with color-coded badges",
+        "Users can filter RFQs by status (draft, published, closed)",
+        "Key RFQ metadata is visible at a glance"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create an RFQ creation form with fields for title, description, category, specifications, quantity, preferred delivery date, and deadline with form validation and draft/publish actions",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a procurement platform for big industrie but not like e commerce only rfqs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form includes all required RFQ fields with appropriate input types",
+        "Form validation ensures required fields are completed",
+        "Users can save RFQs as draft or publish immediately",
+        "Success feedback is provided after RFQ creation"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build an RFQ detail view showing full RFQ information, associated quotations list with vendor details and pricing, and quotation comparison capabilities",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a procurement platform for big industrie but not like e commerce only rfqs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Complete RFQ details are displayed in a structured layout",
+        "All received quotations are listed with vendor and pricing information",
+        "Users can compare quotations side-by-side or in a table view",
+        "Deadline and status information is prominently displayed"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create a quotation submission form for vendors including fields for unit price, total price, delivery timeline, terms and conditions, and validity period with validation",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a procurement platform for big industrie but not like e commerce only rfqs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form includes all quotation fields with appropriate input types",
+        "Pricing fields validate numeric input",
+        "Form displays parent RFQ details for context",
+        "Submission confirmation is provided after successful quote submission"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Design a professional, enterprise-grade visual theme with a clean industrial aesthetic using neutral tones (slate grays, deep navy, subtle accent colors), professional typography with strong hierarchy, and structured layouts that emphasize data clarity and workflow efficiency",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a procurement platform for big industrie but not like e commerce only rfqs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visual design conveys professionalism suitable for B2B industrial context",
+        "Color palette uses neutral industrial tones consistently throughout the application",
+        "Typography hierarchy clearly distinguishes headings, body text, and data labels",
+        "Layout emphasizes clarity and efficiency for procurement workflows"
+      ]
+    }
+  ],
+  "constraints": [
+    "Platform is RFQ-focused, not a traditional e-commerce system with shopping carts or instant checkout",
+    "Target users are large industrial companies and their vendor networks",
+    "Authentication is required for creating RFQs and submitting quotations"
+  ],
+  "nonGoals": [
+    "E-commerce features like shopping carts, product catalogs, or instant purchasing",
+    "Payment processing or financial transactions",
+    "Inventory management",
+    "Contract management beyond quotation acceptance",
+    "Shipping and logistics tracking"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

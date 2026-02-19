@@ -1,0 +1,17 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, authentication flow with properly named RootComponent for React hooks compliance, profile setup handling, and route definitions for all RFQ and quotation pages.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including user profiles, RFQ management (create, list, get, update status), and quotation management (submit, get by RFQ, get by vendor).",
+  "frontend/src/components/Layout.tsx": "Main layout component with professional header containing logo, navigation menu, user profile display, logout functionality, and footer with attribution.",
+  "frontend/src/components/RfqStatusBadge.tsx": "Reusable badge component displaying RFQ status with color coding (draft=secondary, published=default, closed=destructive).",
+  "frontend/src/components/RfqForm.tsx": "Comprehensive RFQ creation form with validation, date pickers for deadlines, and dual actions for saving as draft or publishing immediately using RfqStatus enum values.",
+  "frontend/src/components/QuotationForm.tsx": "Vendor quotation submission form with pricing fields, delivery timeline, terms and conditions, and validity period with full validation.",
+  "frontend/src/pages/LoginPage.tsx": "Landing page with Internet Identity login button and professional branding for unauthenticated users.",
+  "frontend/src/pages/ProfileSetupPage.tsx": "Profile setup page prompting new users to enter their name after first login.",
+  "frontend/src/pages/RfqDashboard.tsx": "Main dashboard with tabbed interface showing RFQs filtered by status (published, draft, closed) in a responsive table layout using RfqStatus enum values.",
+  "frontend/src/pages/CreateRfqPage.tsx": "Simple page wrapper for the RFQ creation form component.",
+  "frontend/src/pages/RfqDetailPage.tsx": "Detailed RFQ view showing all specifications, received quotations table with sorting, and status management actions for owners using RfqStatus enum values.",
+  "frontend/src/pages/SubmitQuotationPage.tsx": "Page for vendors to submit quotations, displaying RFQ context and the quotation form.",
+  "frontend/src/pages/MyQuotationsPage.tsx": "Vendor dashboard showing all submitted quotations with links back to parent RFQs.",
+  "frontend/src/index.css": "Global styles with industrial-themed OKLCH color system for both light and dark modes using slate grays and deep navy tones.",
+  "frontend/tailwind.config.js": "Tailwind configuration with Inter font family, industrial color tokens, and professional design system settings."
+}

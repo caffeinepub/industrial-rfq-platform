@@ -1,0 +1,109 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-frontend-dashboard-displaying-a-list-of-all-rfqs-with-key-information-title-category-status-deadline-in-a-table-or-card-layout-with-status-badges-and-filtering-controls-by-status",
+      "featureTitle": "Build a frontend dashboard displaying a list of all RFQs with key information (title, category, status, deadline) in a table or card layout with status badges and filtering controls by status",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/RfqStatusBadge.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-rfq-creation-form-with-fields-for-title-description-category-specifications-quantity-preferred-delivery-date-and-deadline-with-form-validation-and-draft-publish-actions",
+      "featureTitle": "Create an RFQ creation form with fields for title, description, category, specifications, quantity, preferred delivery date, and deadline with form validation and draft/publish actions",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/RfqForm.tsx",
+        "frontend/src/pages/CreateRfqPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-an-rfq-detail-view-showing-full-rfq-information-associated-quotations-list-with-vendor-details-and-pricing-and-quotation-comparison-capabilities",
+      "featureTitle": "Build an RFQ detail view showing full RFQ information, associated quotations list with vendor details and pricing, and quotation comparison capabilities",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/RfqDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-quotation-submission-form-for-vendors-including-fields-for-unit-price-total-price-delivery-timeline-terms-and-conditions-and-validity-period-with-validation",
+      "featureTitle": "Create a quotation submission form for vendors including fields for unit price, total price, delivery timeline, terms and conditions, and validity period with validation",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/QuotationForm.tsx",
+        "frontend/src/pages/SubmitQuotationPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-professional-enterprise-grade-visual-theme-with-a-clean-industrial-aesthetic-using-neutral-tones-slate-grays-deep-navy-subtle-accent-colors-professional-typography-with-strong-hierarchy-and-structured-layouts-that-emphasize-data-clarity-and-workflow-efficiency",
+      "featureTitle": "Design a professional, enterprise-grade visual theme with a clean industrial aesthetic using neutral tones (slate grays, deep navy, subtle accent colors), professional typography with strong hierarchy, and structured layouts that emphasize data clarity and workflow efficiency",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
